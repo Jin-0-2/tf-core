@@ -12,7 +12,6 @@ resource "aws_iam_role" "instance" {
 # IAM Role
 resource "aws_iam_role_policy_attachment" "instance" {
   role = aws_iam_role.instance.name
-
   # 권한 정책
   policy_arn = local.iamrole.policy_arn
 }
@@ -55,14 +54,15 @@ resource "aws_security_group" "instance" {
 resource "aws_instance" "ssm_test" {
   ami           = local.instance.ami
   instance_type = local.instance.instance_type
-  # 공인 IP 제공
-  associate_public_ip_address = local.instance.associate_public_ip_address
 
   vpc_security_group_ids = [aws_security_group.instance.id]
   iam_instance_profile   = aws_iam_instance_profile.instance.name
 
   # 명시적으로 의존 관계 선언
   depends_on = [aws_iam_role_policy_attachment.instance]
+
+  # 공인 IP 제공
+  # associate_public_ip_address = local.instance.associate_public_ip_address
 
   # 태그
   tags = {
