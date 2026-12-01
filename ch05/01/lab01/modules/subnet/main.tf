@@ -1,5 +1,5 @@
 resource "aws_subnet" "this" {
-  vpc_id                  = local.subnet.vpc_id
+  vpc_id = local.subnet.vpc_id
 
   cidr_block              = "10.0.1.0/24"
   availability_zone       = "ap-northeast-2a"

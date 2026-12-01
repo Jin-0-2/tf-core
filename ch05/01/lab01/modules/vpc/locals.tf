@@ -1,6 +1,6 @@
 locals {
   namespace = var.namespace
-  vpc ={
+  vpc = {
     name = "main"
   }
 }
