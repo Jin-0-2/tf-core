@@ -26,7 +26,7 @@ locals {
 
   # 인스턴스에 사용할 값
   instance = {
-    name = "ssm_test"
+    name = "ssm_test2"
 
     ami           = "ami-0c003e98ceffee43e"
     instance_type = var.instance_type
