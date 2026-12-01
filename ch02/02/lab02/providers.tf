@@ -15,8 +15,8 @@ provider "aws" {
   default_tags {
     tags = {
       Organization = local.org
-      Project = local.project
-      Managedby = "Terraform"
+      Project      = local.project
+      Managedby    = "Terraform"
 
     }
   }

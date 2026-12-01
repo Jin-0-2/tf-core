@@ -17,7 +17,7 @@
 
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TF="$(command -v terraform || true)"
 [[ -z "$TF" && -x "$HOME/.tfenv/bin/terraform" ]] && TF="$HOME/.tfenv/bin/terraform"
@@ -41,6 +41,7 @@ if [[ $# -gt 0 ]]; then
 else
   for t in "$ROOT"/ch*; do [[ -d "$t" ]] && TARGETS+=("$t"); done
 fi
+[[ ${#TARGETS[@]} -eq 0 ]] && { echo "대상 디렉터리가 없다 (ROOT=$ROOT)" >&2; exit 1; }
 
 ARGS=(-list=true)
 [[ $CHECK -eq 1 ]] && ARGS+=(-check)
@@ -64,7 +65,8 @@ while IFS= read -r -d "" dir; do
     done <<< "$out"
   fi
   [[ $rc -ne 0 ]] && status=$rc
-done < <(find "${TARGETS[@]}" -type d -name .terraform -prune -o -type f -name "*.tf" -printf "%h\0" | sort -zu)
+done < <(find "${TARGETS[@]}" -type d -name .terraform -prune -o -type f -name "*.tf" -print0 \
+          | while IFS= read -r -d "" f; do printf "%s\0" "${f%/*}"; done | sort -zu)
 
 if [[ $CHECK -eq 1 ]]; then
   [[ $count -eq 0 ]] && echo "fmt: 정렬이 필요한 파일 없음" || echo "fmt: 정렬이 필요한 파일 ${count}개"
