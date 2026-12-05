@@ -1,9 +1,9 @@
 resource "aws_autoscaling_group" "this" {
   name = "${local.namespace}-asg-${local.asg.name}"
 
-  min_size            = local.asg.min_size
-  max_size            = local.asg.max_size
-  desired_capacity    = local.asg.desired_capacity
+  min_size         = local.asg.min_size
+  max_size         = local.asg.max_size
+  desired_capacity = local.asg.desired_capacity
   # 인스턴스를 띄울 서브넷 목록
   vpc_zone_identifier = local.asg.vpc_zone_identifier
 
@@ -19,7 +19,7 @@ resource "aws_autoscaling_group" "this" {
 
   instance_refresh {
     strategy = local.asg.instance_refresh.strategy
-    
+
     preferences {
       min_healthy_percentage = local.asg.instance_refresh.preferences.min_healthy_percentage
       max_healthy_percentage = local.asg.instance_refresh.preferences.max_healthy_percentage
