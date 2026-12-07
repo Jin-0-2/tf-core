@@ -45,7 +45,7 @@ locals {
     db_name  = "gallery"
     username = "gallery"
     # password = var.db_password
-    port     = 3306
+    port = 3306
 
     subnet_ids          = var.db_subnet_ids
     publicly_accessible = false

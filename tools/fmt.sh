@@ -17,7 +17,8 @@
 
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# 스크립트는 tools/ 아래에 있으므로 한 단계 위가 저장소 루트
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 TF="$(command -v terraform || true)"
 [[ -z "$TF" && -x "$HOME/.tfenv/bin/terraform" ]] && TF="$HOME/.tfenv/bin/terraform"
@@ -52,7 +53,8 @@ status=0
 
 # .tf 파일이 있는 디렉터리마다 실행한다 (.terraform 아래 provider · module 사본은 제외)
 while IFS= read -r -d "" dir; do
-  out="$("$TF" fmt "${ARGS[@]}" "$dir" 2>&1)"
+  # tfenv 래퍼는 절대 경로 인자를 ../Users/... 로 망가뜨리므로, 디렉터리로 들어가서 경로 없이 실행한다
+  out="$(cd "$dir" && "$TF" fmt "${ARGS[@]}" 2>&1)"
   rc=$?
   if [[ -n "$out" ]]; then
     while IFS= read -r line; do

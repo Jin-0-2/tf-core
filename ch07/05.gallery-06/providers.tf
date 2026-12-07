@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tf-core-tfstate-jindoring"
+    bucket = "tf-core-tfstate-jindoring"
     # key는 Backend Config로 주입
     # key          = "gallery/terraform.tfstate"
     region       = "ap-northeast-2"

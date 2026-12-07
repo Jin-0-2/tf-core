@@ -52,15 +52,15 @@ locals {
     allow_access = {
       cidr_blocks = var.db_allow_access_cidr_blocks
     }
-    
-     # 비밀번호 생성 규칙. RDS는 / @ " 공백을 비밀번호에 허용하지 않는다
+
+    # 비밀번호 생성 규칙. RDS는 / @ " 공백을 비밀번호에 허용하지 않는다
     gen_password_rule = {
       length           = 20
       special          = true
       override_special = "!#$%^&*()-_=+"
     }
 
-        secret = {
+    secret = {
       # 실습용: destroy 즉시 삭제한다. 기본값(30일)이면 같은 이름으로 다시 생성할 수 없다
       recovery_window_in_days = 0
     }

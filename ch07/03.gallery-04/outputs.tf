@@ -7,7 +7,7 @@ output "platform_lb" {
 }
 
 output "platform_db" {
-  value = module.platform.db
+  value     = module.platform.db
   sensitive = true
 }
 
