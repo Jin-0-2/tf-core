@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
-    paths: ["ch10/03/lab01/infra/core*.tf"]
+    paths: ["ch10/03/lab01/infra/core/*.tf"]
 
 permissions:
   id-token: write
