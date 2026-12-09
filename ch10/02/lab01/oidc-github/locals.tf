@@ -9,7 +9,7 @@ locals {
   }
 
   iamoidcp = {
-    name            = "github-actions"
+    name = "github-actions"
 
     url             = "https://token.actions.githubusercontent.com"
     client_id_list  = ["sts.amazonaws.com"]
